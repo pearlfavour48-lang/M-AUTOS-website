@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>M AUTOS | Luxury Car Dealership</title>
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+            scroll-behavior:smooth;
+        }
+
+        body{
+            background:#0b0b0b;
+            color:white;
+            overflow-x:hidden;
+        }
+
+        /* NAVBAR */
+
+        header{
+            width:100%;
+            position:fixed;
+            top:0;
+            left:0;
+            z-index:1000;
+            background:rgba(0,0,0,0.7);
+            backdrop-filter:blur(10px);
+            border-bottom:1px solid rgba(255,255,255,0.1);
+        }
+
+        .navbar{
+            width:90%;
+            margin:auto;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:18px 0;
+        }
+
+        .logo{
+            display:flex;
+            align-items:center;
+            gap:15px;
+        }
+
+        .logo img{
+            width:70px;
+            border-radius:10px;
+        }
+
+        .logo h1{
+            font-size:32px;
+            color:#00bfff;
+            letter-spacing:3px;
+            font-weight:700;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin-left:30px;
+            font-size:16px;
+            font-weight:500;
+            transition:0.3s;
+            position:relative;
+        }
+
+        nav a::after{
+            content:'';
+            position:absolute;
+            left:0;
+            bottom:-8px;
+            width:0%;
+            height:2px;
+            background:#00bfff;
+            transition:0.3s;
+        }
+
+        nav a:hover::after{
+            width:100%;
+        }
+
+        nav a:hover{
+            color:#00bfff;
+        }
+
+        /* HERO SECTION */
+
+        .hero{
+            width:100%;
+            height:100vh;
+            background:
+            linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+            url('lexus.png');
+
+            background-size:cover;
+            background-position:center;
+            display:flex;
+            align-items:center;
+        }
+
+        .hero-content{
+            width:90%;
+            margin:auto;
+            max-width:700px;
+        }
+
+        .hero-content h3{
+            color:#00bfff;
+            font-size:22px;
+            margin-bottom:15px;
+            text-transform:uppercase;
+            letter-spacing:3px;
+        }
+
+        .hero-content h1{
+            font-size:75px;
+            line-height:1.1;
+            margin-bottom:25px;
+        }
+
+        .hero-content p{
+            font-size:18px;
+            line-height:1.8;
+            color:#d8d8d8;
+            margin-bottom:35px;
+        }
+
+        .hero-buttons{
+            display:flex;
+            gap:20px;
+            flex-wrap:wrap;
+        }
+
+        .btn{
+            padding:15px 35px;
+            border:none;
+            border-radius:50px;
+            font-size:16px;
+            cursor:pointer;
+            transition:0.4s;
+            text-decoration:none;
+            font-weight:600;
+        }
+
+        .btn-primary{
+            background:#00bfff;
+            color:white;
+            box-shadow:0 0 20px rgba(0,191,255,0.5);
+        }
+
+        .btn-primary:hover{
+            transform:translateY(-5px);
+            background:white;
+            color:#00bfff;
+        }
+
+        .btn-secondary{
+            border:2px solid white;
+            color:white;
+            background:transparent;
+        }
+
+        .btn-secondary:hover{
+            background:white;
+            color:black;
+        }
+
+        /* ABOUT */
+
+        .section{
+            width:90%;
+            margin:auto;
+            padding:100px 0;
+        }
+
+        .section-title{
+            text-align:center;
+            margin-bottom:70px;
+        }
+
+        .section-title h2{
+            font-size:50px;
+            margin-bottom:15px;
+        }
+
+        .section-title p{
+            color:#aaa;
+            font-size:18px;
+        }
+
+        .about{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(300px,1fr));
+            gap:50px;
+            align-items:center;
+        }
+
+        .about img{
+            width:100%;
+            border-radius:20px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .about-text h3{
+            font-size:38px;
+            margin-bottom:20px;
+            color:#00bfff;
+        }
+
+        .about-text p{
+            color:#ccc;
+            line-height:1.9;
+            margin-bottom:20px;
+        }
+
+        /* SERVICES */
+
+        .services{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+            gap:30px;
+        }
+
+        .service-card{
+            background:#111;
+            padding:40px 30px;
+            border-radius:20px;
+            transition:0.4s;
+            border:1px solid rgba(255,255,255,0.05);
+        }
+
+        .service-card:hover{
+            transform:translateY(-10px);
+            border-color:#00bfff;
+        }
+
+        .service-card i{
+            font-size:45px;
+            color:#00bfff;
+            margin-bottom:20px;
+        }
+
+        .service-card h3{
+            margin-bottom:15px;
+            font-size:25px;
+        }
+
+        .service-card p{
+            color:#aaa;
+            line-height:1.8;
+        }
+
+        /* FEATURED CARS */
+
+        .cars{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(300px,1fr));
+            gap:30px;
+        }
+
+        .car-card{
+            background:#111;
+            border-radius:20px;
+            overflow:hidden;
+            transition:0.4s;
+        }
+
+        .car-card:hover{
+            transform:translateY(-10px);
+        }
+
+        .car-card img{
+            width:100%;
+            height:250px;
+            object-fit:cover;
+        }
+
+        .car-content{
+            padding:25px;
+        }
+
+        .car-content h3{
+            margin-bottom:10px;
+            font-size:28px;
+        }
+
+        .car-content p{
+            color:#aaa;
+            margin-bottom:20px;
+        }
+
+        .price{
+            color:#00bfff;
+            font-size:24px;
+            font-weight:700;
+        }
+
+        /* STATS */
+
+        .stats{
+            background:#00bfff;
+            padding:80px 10%;
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+            gap:40px;
+            text-align:center;
+        }
+
+        .stat h2{
+            font-size:50px;
+            margin-bottom:10px;
+        }
+
+        .stat p{
+            font-size:18px;
+            font-weight:500;
+        }
+
+        /* CONTACT */
+
+        .contact-box{
+            background:#111;
+            padding:60px;
+            border-radius:20px;
+        }
+
+        .contact-form{
+            display:grid;
+            gap:25px;
+        }
+
+        .contact-form input,
+        .contact-form textarea{
+            width:100%;
+            padding:18px;
+            background:#1b1b1b;
+            border:none;
+            border-radius:10px;
+            color:white;
+            font-size:16px;
+        }
+
+        .contact-form textarea{
+            resize:none;
+            height:180px;
+        }
+
+        .contact-form button{
+            width:200px;
+        }
+
+        /* FOOTER */
+
+        footer{
+            background:#050505;
+            padding:50px 10%;
+        }
+
+        .footer-content{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:40px;
+        }
+
+        .footer-box h3{
+            margin-bottom:20px;
+            color:#00bfff;
+        }
+
+        .footer-box p,
+        .footer-box a{
+            color:#aaa;
+            text-decoration:none;
+            line-height:2;
+        }
+
+        .socials{
+            margin-top:20px;
+        }
+
+        .socials a{
+            display:inline-flex;
+            justify-content:center;
+            align-items:center;
+            width:45px;
+            height:45px;
+            border-radius:50%;
+            background:#111;
+            margin-right:10px;
+            transition:0.3s;
+        }
+
+        .socials a:hover{
+            background:#00bfff;
+            color:white;
+        }
+
+        .copyright{
+            text-align:center;
+            margin-top:40px;
+            color:#777;
+            border-top:1px solid rgba(255,255,255,0.1);
+            padding-top:20px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:900px){
+
+            .hero-content h1{
+                font-size:50px;
+            }
+
+            .navbar{
+                flex-direction:column;
+                gap:20px;
+            }
+
+            nav{
+                display:flex;
+                flex-wrap:wrap;
+                justify-content:center;
+            }
+
+            nav a{
+                margin:10px;
+            }
+
+            .contact-box{
+                padding:30px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <div class="navbar">
+
+            <div class="logo">
+                <img src="m autos.png" alt="logo">
+                <h1>M AUTOS</h1>
+            </div>
+
+            <nav>
+                <a href="#">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#cars">Cars</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h3>Luxury • Performance • Comfort</h3>
+
+            <h1>WHERE SPEED MEETS COMFORT</h1>
+
+            <p>
+                Welcome to M AUTOS — a global luxury automobile dealership
+                delivering premium cars, world-class customer service,
+                and unforgettable driving experiences.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#cars" class="btn btn-primary">Explore Cars</a>
+                <a href="#contact" class="btn btn-secondary">Book Consultation</a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="section" id="about">
+
+        <div class="section-title">
+            <h2>About Us</h2>
+            <p>Global standards in luxury automobile sales</p>
+        </div>
+
+        <div class="about">
+
+            <img src="lexus.png" alt="Luxury Car">
+
+            <div class="about-text">
+
+                <h3>Driving Innovation & Luxury</h3>
+
+                <p>
+                    M AUTOS is a premium automobile dealership dedicated
+                    to delivering world-class luxury vehicles to customers
+                    who value elegance, speed, safety, and comfort.
+                </p>
+
+                <p>
+                    From luxury sedans to high-performance sports cars,
+                    we provide only the finest vehicles with exceptional
+                    customer satisfaction and global quality standards.
+                </p>
+
+                <a href="#" class="btn btn-primary">Learn More</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SERVICES -->
+
+    <section class="section" id="services">
+
+        <div class="section-title">
+            <h2>Our Services</h2>
+            <p>Premium automotive solutions</p>
+        </div>
+
+        <div class="services">
+
+            <div class="service-card">
+                <i class="fas fa-car"></i>
+                <h3>Luxury Vehicles</h3>
+                <p>
+                    Premium cars from top global brands with advanced
+                    technology and exceptional comfort.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <i class="fas fa-tools"></i>
+                <h3>Car Maintenance</h3>
+                <p>
+                    Professional servicing and maintenance by highly
+                    trained automotive experts.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <i class="fas fa-credit-card"></i>
+                <h3>Flexible Payment</h3>
+                <p>
+                    Affordable financing and payment plans designed
+                    for your convenience.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <i class="fas fa-headset"></i>
+                <h3>24/7 Support</h3>
+                <p>
+                    Dedicated customer support available anytime
+                    for assistance and inquiries.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FEATURED CARS -->
+
+    <section class="section" id="cars">
+
+        <div class="section-title">
+            <h2>Featured Cars</h2>
+            <p>Luxury vehicles available at M AUTOS</p>
+        </div>
+
+        <div class="cars">
+
+            <div class="car-card">
+                <img src="lexus.png" alt="">
+                <div class="car-content">
+                    <h3>Lexus RX 350</h3>
+                    <p>Luxury SUV with premium comfort and performance.</p>
+                    <div class="price">$65,000</div>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <img src="benz.png" alt="">
+                <div class="car-content">
+                    <h3>Mercedes Benz</h3>
+                    <p>Elegant engineering designed for modern luxury.</p>
+                    <div class="price">$80,000</div>
+                </div>
+            </div>
+
+            <div class="car-card">
+                <img src="bmw.png" alt="">
+                <div class="car-content">
+                    <h3>BMW M4</h3>
+                    <p>Powerful sports performance with advanced design.</p>
+                    <div class="price">$90,000</div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- STATS -->
+
+    <section class="stats">
+
+        <div class="stat">
+            <h2>10+</h2>
+            <p>Years Experience</p>
+        </div>
+
+        <div class="stat">
+            <h2>5K+</h2>
+            <p>Cars Sold</p>
+        </div>
+
+        <div class="stat">
+            <h2>100%</h2>
+            <p>Customer Satisfaction</p>
+        </div>
+
+        <div class="stat">
+            <h2>24/7</h2>
+            <p>Customer Support</p>
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="section" id="contact">
+
+        <div class="section-title">
+            <h2>Contact Us</h2>
+            <p>Get in touch with M AUTOS</p>
+        </div>
+
+        <div class="contact-box">
+
+            <form class="contact-form">
+
+                <input type="text" placeholder="Full Name" required>
+
+                <input type="email" placeholder="Email Address" required>
+
+                <input type="text" placeholder="Phone Number" required>
+
+                <textarea placeholder="Your Message"></textarea>
+
+                <button class="btn btn-primary">Send Message</button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div class="footer-box">
+
+                <h3>M AUTOS</h3>
+
+                <p>
+                    Premium luxury automobile dealership focused on
+                    excellence, performance, and customer satisfaction.
+                </p>
+
+                <div class="socials">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+
+            </div>
+
+            <div class="footer-box">
+
+                <h3>Quick Links</h3>
+
+                <a href="#">Home</a><br>
+                <a href="#about">About</a><br>
+                <a href="#services">Services</a><br>
+                <a href="#cars">Cars</a><br>
+                <a href="#contact">Contact</a>
+
+            </div>
+
+            <div class="footer-box">
+
+                <h3>Contact Info</h3>
+
+                <p>Email: info@mautos.com</p>
+                <p>Phone: +234 000 000 0000</p>
+                <p>Location: Lagos, Nigeria</p>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            <p>&copy; 2026 M AUTOS. All Rights Reserved.</p>
+        </div>
+
+    </footer>
+
+</body>
+</html>
